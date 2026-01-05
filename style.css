@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+    --color-pixl: #eca749;
+    --color-pixl-light: #eeeeee;
+    --color-pixl-dark: blue;
+    --font-pixl: "Departure Mono", monospace;
+    --default-font-family: var(--font-pixl);
+
+    --animate-fade-in: fade-in 400ms ease-out;
+
+    @keyframes fade-in {
+        0% { opacity: 0; transform: translateY(6px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+}
+
+@layer base {
+    @font-face {
+        font-family: "Departure Mono";
+        src: url("/fonts/DepartureMono-Regular.woff2") format("woff2"),
+        url("/fonts/DepartureMono-Regular.woff") format("woff");
+        font-weight: 400;
+        font-style: normal;
+    }
+
+}
+@layer components {
+    .btn {
+        @apply inline-block px-6 py-3 font-semibold rounded-md transition-colors duration-200;
+    }
+
+    .btn-primary {
+        @apply bg-pixl-dark text-pixl-light hover:bg-pixl-light hover:text-pixl-dark;
+    }
+    .default-button{
+        @apply inline-block mt-8 px-6 py-3
+        bg-pixl-dark text-pixl-light font-semibold
+        rounded-lg hover:bg-pixl-light
+        hover:text-pixl-dark transition-colors duration-900
+        focus:outline-none focus:ring-4
+        focus:ring-pixl focus:ring-offset-2
+        active:scale-95
+    }
+}
